@@ -26,7 +26,7 @@ export function Header({ lang, nav, join }: { lang: Lang; nav: Dictionary["nav"]
   const links = (["programs", "pricing", "referral", "coaches", "schedule", "contact"] as const).map((k) => ({ href: `/${lang}#${k}`, label: nav[k] }));
 
   useEffect(() => {
-    const wide = matchMedia("(min-width: 64rem)");
+    const wide = matchMedia("(min-width: 72rem)");
     wide.addEventListener("change", close);
     return () => wide.removeEventListener("change", close);
   }, []);
@@ -35,12 +35,12 @@ export function Header({ lang, nav, join }: { lang: Lang; nav: Dictionary["nav"]
     <header className="sticky top-0 z-40 border-b border-seam bg-ink">
       <div className="mx-auto flex h-17 max-w-7xl items-center gap-6 px-4 sm:px-8">
         <Link href={`/${lang}`} className="shrink-0"><Logo /></Link>
-        <nav aria-label={nav.main} className="ms-auto hidden gap-1 lg:flex">
-          {links.map((l) => <Link key={l.href} href={l.href} className="flex min-h-11 items-center px-3 font-medium hover:text-white hover:underline hover:underline-offset-8">{l.label}</Link>)}
+        <nav aria-label={nav.main} className="ms-auto hidden gap-1 nav:flex">
+          {links.map((l) => <Link key={l.href} href={l.href} className="flex min-h-11 items-center px-2 font-medium whitespace-nowrap xl:px-3 hover:text-white hover:underline hover:underline-offset-8">{l.label}</Link>)}
         </nav>
-        <div className="hidden lg:block"><LanguageLinks lang={lang} label={nav.language} /></div>
-        <Link href={`/${lang}/join`} className="btn btn-gold whitespace-nowrap max-lg:ms-auto max-xs:hidden">{join}</Link>
-        <button type="button" className="btn btn-line max-xs:ms-auto lg:hidden" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>{nav.menu}</button>
+        <div className="hidden nav:block"><LanguageLinks lang={lang} label={nav.language} /></div>
+        <Link href={`/${lang}/join`} className="btn btn-gold whitespace-nowrap max-nav:ms-auto max-xs:hidden">{join}</Link>
+        <button type="button" className="btn btn-line max-xs:ms-auto nav:hidden" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>{nav.menu}</button>
       </div>
       <dialog ref={menu} aria-label={nav.menu} className="m-0 h-dvh max-h-none w-full max-w-none bg-ink p-4 sm:p-8">
         <div className="flex items-center justify-between"><Logo /><button type="button" className="btn btn-line" onClick={close}>{nav.close}</button></div>

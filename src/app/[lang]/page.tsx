@@ -66,7 +66,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section id="pricing" className="bg-steel py-20 lg:py-32">
         <div className={wrap}>
           <div className="mb-14 max-w-3xl"><h2 className={h2}>{t.pricing.title}</h2><p className="mt-5 text-xl">{t.pricing.text}</p></div>
-          <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[1fr_1fr_1.45fr]">
+          <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.45fr)]">
             {plans.map((p) => {
               const best = p.code === "YEARLY";
               const saved = monthly * 12 - p.price;
@@ -78,7 +78,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                       {best && <p className="rounded-sm bg-ink px-3 py-1 font-bold text-white">{t.pricing.best}</p>}
                     </div>
                     <p className="mt-8 mb-1">
-                      <span className={`font-head leading-none font-black ${best ? "text-[clamp(2.75rem,14vw,4.5rem)] sm:text-8xl" : "text-6xl text-gold"}`}>{price(p.price)}</span>
+                      <span className={`font-head leading-none font-black ${best ? "text-[clamp(2.75rem,14vw,4.5rem)] sm:text-8xl lg:text-6xl xl:text-8xl rtl:xl:text-7xl" : "text-6xl text-gold lg:text-5xl xl:text-6xl"}`}>{price(p.price)}</span>
                     </p>
                     <p className="font-medium">{t.pricing.period[p.code]}</p>
                     <div className="mt-6 mb-9 grid gap-2">

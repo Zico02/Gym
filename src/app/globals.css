@@ -13,6 +13,7 @@
   --font-body: var(--f-body), var(--f-ar), system-ui, sans-serif;
   --radius-sm: 2px;
   --breakpoint-xs: 26rem;
+  --breakpoint-nav: 72rem; /* the full menu fits from here */
 }
 
 @layer base {
