@@ -1,7 +1,9 @@
-import { Barlow, Big_Shoulders, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Lalezar, Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 
-const head = Big_Shoulders({ subsets: ["latin", "latin-ext"], weight: ["800", "900"], variable: "--f-head" });
-const body = Barlow({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "700"], variable: "--f-body" });
+const head = Sofia_Sans_Extra_Condensed({ subsets: ["latin", "latin-ext"], weight: ["900"], variable: "--f-head" });
+const body = Sofia_Sans({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "700"], variable: "--f-body" });
+// adjustFontFallback is off: the generated Latin fallback would otherwise win over the next font in the list.
 const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "700"], variable: "--f-ar", preload: false, adjustFontFallback: false });
+const arabicHead = Lalezar({ subsets: ["arabic"], weight: "400", variable: "--f-ar-head", preload: false, adjustFontFallback: false });
 
-export const fontVariables = `${head.variable} ${body.variable} ${arabic.variable}`;
+export const fontVariables = `${head.variable} ${body.variable} ${arabic.variable} ${arabicHead.variable}`;

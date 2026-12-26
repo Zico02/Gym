@@ -9,42 +9,42 @@ const en: Dictionary = {
   },
   nav: { programs: "The gym", pricing: "Pricing", referral: "Referral", coaches: "Coaches", schedule: "Schedule", contact: "Contact", menu: "Menu", close: "Close", skip: "Skip to content", home: "Home", language: "Language", main: "Main navigation" },
   join: "Join now",
-  hero: { line1: "Push the door.", line2: "Lift the rest.", text: "Weights, cardio and coaching, from day one to your personal best.", secondary: "See pricing", image: "Black and yellow dumbbell with a steel handle" },
+  hero: { title: "We lift here.", text: "Weights, cardio and group classes, with coaches to teach you proper form.", secondary: "See pricing", image: "Black and yellow dumbbell with a steel handle" },
   programs: {
-    title: "Room to work", text: "Solid equipment, and a plan for using it.",
-    facilitiesTitle: "Facilities", programsTitle: "Programs",
+    title: "What are you here for?", text: "If you are not sure, start with the beginner program.",
+    facilitiesTitle: "On site", programsTitle: "Programs",
     facilities: [
       ["Weights", "Barbells, dumbbells, benches and guided machines."],
       ["Cardio", "Treadmills, bikes and rowers."],
-      ["Group classes", "Small groups, coached from start to finish."],
-      ["Changing rooms", "To get from work to training, and back again."],
+      ["Group classes", "Led by a coach. Times are in the schedule."],
+      ["Changing rooms", "To change before and after your session."],
     ],
     programs: [
       ["Getting started", "Learn the basic lifts with a coach."],
       ["Strength", "Build your squat, press and deadlift."],
-      ["Muscle gain", "Volume, consistency and tracked progress."],
-      ["Weight loss", "Strength work and cardio at a pace you can keep."],
+      ["Muscle gain", "A volume program, with your weights logged every session."],
+      ["Weight loss", "Strength work and cardio, several times a week."],
     ],
   },
   pricing: {
-    title: "Pick your length", text: "Same access for everyone. The longer you commit, the less you pay per month.",
+    title: "Pricing", text: "Each plate on the bar is one month of membership.",
     plans: { MONTHLY: "Monthly", QUARTERLY: "Quarterly", YEARLY: "Yearly" },
     period: { MONTHLY: "for 1 month", QUARTERLY: "for 3 months", YEARLY: "for 12 months" },
-    best: "Best value", perMonth: "About {x} per month", save: "Saves {x} compared with 12 monthly payments",
+    best: "Best value", perMonth: "about {x} per month", save: "Saves {x} compared with 12 monthly payments",
     referralNote: "The only plan that earns 1 free month for the person who referred you.", choose: "Choose {x}",
   },
   referral: {
     title: "Bring a friend, get 1 month free",
     steps: [
-      ["Spread the word", "Invite someone who has never been a member."],
+      ["You invite a friend", "Invite someone who has never been a member."],
       ["They go yearly", "They give your name when they join and pay for a yearly subscription."],
       ["You get 1 month", "We add 1 month to the end of your subscription."],
     ],
     conditionTitle: "The condition", condition: "Your friend must take a yearly subscription. Monthly and quarterly plans do not earn the free month.",
-    more: "Each friend counts once. Several yearly friends, several free months.",
+    more: "Each friend counts once, but you can refer several.", yours: "Your subscription", extra: "+1 month",
   },
   coaches: {
-    title: "The coaches", text: "Not sure about a lift? Ask.", placeholder: "Photo and name to be added",
+    title: "The coaches", text: "Not sure about a lift? Ask.", placeholder: "Name and photo to come",
     list: [["Strength coach", "Technique and heavy loads"], ["Cardio coach", "Endurance and weight loss"], ["Beginners' coach", "First steps and mobility"]],
   },
   schedule: {
@@ -53,10 +53,10 @@ const en: Dictionary = {
     classes: { strength: "Strength", hiit: "HIIT", mobility: "Mobility", cardio: "Cardio" }, none: "No classes",
   },
   gallery: {
-    title: "Take a look", note: "The entrance is real. The other pictures are 3D renders until photos of the gym are added.",
-    items: { facade: "The gym entrance: stone wall and black door", plates: "Stacked black and yellow weight plates", kettlebell: "Black kettlebell with a yellow band", barbell: "Loaded barbell on the floor" },
+    title: "The gym", note: "The entrance is a real photo. The equipment is a 3D image until photos of the gym are added.",
+    items: { facade: "The gym entrance: stone wall and black door", rack: "Plates, a kettlebell and a dumbbell in front of a stone wall" },
   },
-  testimonials: { title: "They train here", badge: "Review to come", text: "This space is reserved for a real member's review.", author: "Member name" },
+  testimonials: { title: "Member reviews", badge: "Example, to be replaced", text: "The first review from a real member will appear here.", author: "First name, member since…" },
   faq: {
     title: "Common questions",
     items: [
@@ -68,11 +68,11 @@ const en: Dictionary = {
     ],
   },
   contact: {
-    title: "Come and see us", text: "Look for the stone wall and the black door.", formTitle: "Write to us", address: "Address", phone: "Phone",
+    title: "Find us", text: "Look for the stone wall and the black door.", formTitle: "Write to us", address: "Address", phone: "Phone",
     map: "Map of the gym", message: "Message", send: "Send", sending: "Sending…", sent: "Message sent. We will reply by phone.", whatsapp: "Message us on WhatsApp", directions: "Directions",
   },
   form: {
-    title: "Join the gym", text: "It takes two minutes. We call you back to confirm.", name: "Full name", phone: "Phone", phoneHint: "Example: 06 12 34 56 78",
+    title: "Join the gym", text: "Fill in the form and we will call you back to confirm.", name: "Full name", phone: "Phone", phoneHint: "Example: 06 12 34 56 78",
     plan: "Plan", referredBy: "Who referred you?", referredHint: "A member's name or phone. The free month requires a yearly subscription.", optional: "optional",
     submit: "Send my request", sending: "Sending…", doneTitle: "Request received", doneText: "We will call you to confirm. Your subscription starts once the payment is received.", back: "Back to home",
     privacy: "Your details are only used to contact you about joining.",

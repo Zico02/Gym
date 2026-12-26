@@ -9,7 +9,7 @@
   --color-gold: #ffc800;
   --color-alert: #ff8a75;
   --color-good: #8fd6a4;
-  --font-head: var(--f-head), var(--f-ar), "Arial Narrow", sans-serif;
+  --font-head: var(--f-head), var(--f-ar-head), "Arial Narrow", sans-serif;
   --font-body: var(--f-body), var(--f-ar), system-ui, sans-serif;
   --radius-sm: 2px;
   --breakpoint-xs: 26rem;
@@ -22,8 +22,8 @@
   h1, h2, h3 { font-family: var(--font-head); font-weight: 900; line-height: 0.92; text-wrap: balance; }
   /* The Latin fallbacks contain Arabic glyphs, so the Arabic font has to come first here. */
   :lang(ar) body { font-family: var(--f-ar), var(--f-body), system-ui, sans-serif; }
-  :lang(ar) :is(h1, h2, h3, .font-head) { font-family: var(--f-ar), var(--f-head), sans-serif; }
-  :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.25; font-weight: 800; }
+  :lang(ar) :is(h1, h2, h3) { font-family: var(--f-ar-head), var(--f-head), sans-serif; }
+  :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.2; font-weight: 400; }
   p { text-wrap: pretty; }
   button, summary, select, label[for] { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
@@ -54,7 +54,27 @@
   &::placeholder { color: #8b8f95; }
   &[aria-invalid="true"] { border-color: var(--color-alert); }
 }
+/* Dark text on a light or yellow ground. */
+@utility on-light {
+  color: var(--color-ink);
+  & :focus-visible { outline-color: var(--color-ink); }
+}
+@utility btn-ink {
+  background: var(--color-ink); color: #fff;
+  &:hover:not(:disabled) { background: #000; }
+}
+/* Raised yellow letters, like the sign above the door: face, side, then shadow on the panel. */
+@utility sign-letters {
+  color: var(--color-gold);
+  text-shadow: 1px 1px 0 #c99a00, 2px 2px 0 #b98d00, 3px 3px 0 #a87f00, 4px 4px 0 #967100, 5px 5px 0 #846300, 9px 12px 14px #000c;
+}
+@utility stone {
+  background: #9a9d9f url("/images/stone.webp") center / max(1500px, 100%) auto;
+}
 @utility panel { background: var(--color-steel); border-radius: 2px; }
 
 dialog { margin: auto; color: inherit; }
 dialog::backdrop { background: #000000b3; }
+
+/* Outside the layers so it also covers the font-head utility. Lalezar has a single, already heavy weight. */
+:lang(ar) .font-head { font-family: var(--f-ar-head), var(--f-head), sans-serif; font-synthesis: none; }

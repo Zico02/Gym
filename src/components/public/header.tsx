@@ -23,7 +23,7 @@ export function LanguageLinks({ lang, label, onPick }: { lang: Lang; label: stri
 export function Header({ lang, nav, join }: { lang: Lang; nav: Dictionary["nav"]; join: string }) {
   const menu = useRef<HTMLDialogElement>(null);
   const close = () => menu.current?.close();
-  const links = (["programs", "pricing", "referral", "coaches", "schedule", "contact"] as const).map((k) => ({ href: `/${lang}#${k}`, label: nav[k] }));
+  const links = (["programs", "pricing", "referral", "schedule", "coaches", "contact"] as const).map((k) => ({ href: `/${lang}#${k}`, label: nav[k] }));
 
   useEffect(() => {
     const wide = matchMedia("(min-width: 72rem)");
@@ -32,7 +32,7 @@ export function Header({ lang, nav, join }: { lang: Lang; nav: Dictionary["nav"]
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-seam bg-ink">
+    <header className="sticky top-0 z-40 bg-ink">
       <div className="mx-auto flex h-17 max-w-7xl items-center gap-6 px-4 sm:px-8">
         <Link href={`/${lang}`} className="shrink-0"><Logo /></Link>
         <nav aria-label={nav.main} className="ms-auto hidden gap-1 nav:flex">

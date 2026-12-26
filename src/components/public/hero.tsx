@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Component, useEffect, useState, type ReactNode } from "react";
 import type { Dictionary, Lang } from "@/content";
-import { Push } from "./motion";
+import { Crest } from "@/components/logo";
 
 const HeroCanvas = dynamic(() => import("@/components/three/hero-canvas"), { ssr: false });
 
@@ -52,15 +52,27 @@ export function Hero({ t, join, lang }: { t: Dictionary["hero"]; join: string; l
   const stop = () => setMode("picture");
 
   return (
-    <section className="relative overflow-hidden lg:h-[calc(100svh-4.25rem)] lg:max-h-[56rem] lg:min-h-[38rem]">
-      {/* The black door of the gym: dark panels split by steel strips. */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 grid h-[42svh] min-h-64 grid-rows-5 lg:h-full">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <div key={i} className="bg-linear-to-b from-[#232528] to-ink relative after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-linear-to-r after:from-[#4a4d52] after:via-[#a5a8ac] after:to-[#5a5d62] last:after:hidden lg:after:from-transparent lg:after:from-35% lg:after:via-65% rtl:after:bg-linear-to-l" />
-        ))}
+    <section className="stone relative flex flex-col overflow-hidden lg:h-[calc(100svh-4.25rem)] lg:max-h-[58rem] lg:min-h-[40rem]">
+      {/* The black panel over the entrance, with the crest at each end. */}
+      <div className="relative z-10 border-b-4 border-black bg-linear-to-b from-[#26282b] to-[#17181a] shadow-[0_14px_24px_#0007]">
+        <div className="mx-auto flex max-w-[90rem] items-center justify-center gap-[3vw] px-4 pt-5 pb-6 sm:pt-7 sm:pb-8 rtl:pt-2">
+          <Crest className="hidden h-[clamp(4rem,9vw,8.5rem)] shrink-0 drop-shadow-[4px_5px_0_#846300] md:block" />
+          <h1 className="sign-letters text-center text-[clamp(3.6rem,19vw,7rem)] leading-[0.95] uppercase md:text-[clamp(5rem,12.2vw,11.5rem)] md:whitespace-nowrap rtl:leading-[1.15] rtl:md:text-[clamp(4rem,9.5vw,9rem)]">{t.title}</h1>
+          <Crest className="hidden h-[clamp(4rem,9vw,8.5rem)] shrink-0 drop-shadow-[4px_5px_0_#846300] md:block" />
+        </div>
       </div>
-      <div className="relative mx-auto flex h-full max-w-7xl flex-col px-4 sm:px-8 lg:justify-end">
-        <div className="relative -mx-4 h-[42svh] min-h-64 sm:-mx-8 lg:absolute lg:-top-4 lg:-end-10 lg:mx-0 lg:h-[74%] lg:w-[58%]">
+
+      <div className="relative mx-auto w-full max-w-7xl flex-1 sm:px-8 lg:flex lg:items-end">
+        {/* The door: black steel, four bright strips and a long handle. */}
+        <div aria-hidden="true" className="absolute end-[6%] top-0 bottom-0 w-[46%] border-x-[10px] border-[#8b8f93] bg-[#141517] shadow-[inset_0_18px_30px_#000,6px_0_18px_#0005] lg:w-[34%]">
+          <div className="grid h-full grid-rows-5">
+            {[0, 1, 2, 3, 4].map((i) => <div key={i} className="border-[#c9ccd0] bg-linear-to-b from-[#2c2e32] to-[#17181a] not-last:border-b-3" />)}
+          </div>
+          <div className="absolute start-3 top-[34%] h-[36%] w-2 rounded-full bg-linear-to-r from-[#777b80] via-[#f1f2f3] to-[#777b80]" />
+        </div>
+
+        <div className="relative order-2 h-[44svh] min-h-72 lg:absolute lg:inset-y-0 lg:end-[4%] lg:h-auto lg:w-[62%]">
+          <div aria-hidden="true" className="absolute inset-x-[12%] bottom-[4%] h-[16%] bg-[radial-gradient(closest-side,#0009,transparent)]" />
           <Image src="/images/dumbbell.webp" alt={t.image} fill preload sizes="(min-width: 64rem) 60vw, 100vw"
             className={`object-contain transition-opacity duration-500 ${mode === "live" ? "opacity-0" : ""}`} />
           {mode !== "picture" && (
@@ -69,17 +81,17 @@ export function Hero({ t, join, lang }: { t: Dictionary["hero"]; join: string; l
             </div>
           )}
         </div>
-        <div className="relative pb-12 lg:max-w-[58rem] lg:pb-16">
-          <h1 className="text-[clamp(3.5rem,15vw,5.5rem)] text-white uppercase lg:text-[clamp(4.5rem,7.6vw,7.5rem)] lg:leading-[0.88] rtl:text-[clamp(2.75rem,11vw,4.5rem)] rtl:leading-[1.2] rtl:lg:text-[clamp(4rem,6.5vw,6.5rem)] rtl:lg:leading-[1.2]">
-            <Push>{t.line1}</Push><Push delay={0.12}>{t.line2}</Push>
-          </h1>
-          <p className="mt-5 max-w-md text-lg sm:text-xl">{t.text}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={`/${lang}/join`} className="btn btn-gold min-h-14 px-8 text-lg">{join}</Link>
-            <Link href={`/${lang}#pricing`} className="btn btn-line min-h-14 bg-ink px-8 text-lg">{t.secondary}</Link>
+
+        <div className="relative bg-ink p-5 sm:p-7 lg:mb-12 lg:w-[25rem] lg:shadow-[0_10px_30px_#0008]">
+          <p className="text-lg text-white sm:text-xl">{t.text}</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href={`/${lang}/join`} className="btn btn-gold min-h-13 flex-1 px-6 text-lg">{join}</Link>
+            <Link href={`/${lang}#pricing`} className="btn btn-line min-h-13 px-5">{t.secondary}</Link>
           </div>
         </div>
       </div>
+      {/* The granite step. */}
+      <div aria-hidden="true" className="relative h-5 border-t-2 border-[#d9dadc] bg-[#55585c]" />
     </section>
   );
 }
