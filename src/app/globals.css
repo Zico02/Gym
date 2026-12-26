@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1c1d1f;
+  --color-steel: #2b2d30;
+  --color-seam: #44474c;
+  --color-mute: #a3a6ab;
+  --color-fog: #d9dadc;
+  --color-gold: #ffc800;
+  --color-alert: #ff8a75;
+  --color-good: #8fd6a4;
+  --font-head: var(--f-head), var(--f-ar), "Arial Narrow", sans-serif;
+  --font-body: var(--f-body), var(--f-ar), system-ui, sans-serif;
+  --radius-sm: 2px;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { background: var(--color-ink); color: var(--color-fog); color-scheme: dark; scroll-padding-top: 5.5rem; }
+  body { font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 900; line-height: 0.92; text-wrap: balance; }
+  /* The Latin fallbacks contain Arabic glyphs, so the Arabic font has to come first here. */
+  :lang(ar) body { font-family: var(--f-ar), var(--f-body), system-ui, sans-serif; }
+  :lang(ar) :is(h1, h2, h3, .font-head) { font-family: var(--f-ar), var(--f-head), sans-serif; }
+  :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.25; font-weight: 800; }
+  p { text-wrap: pretty; }
+  button, summary, select, label[for] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.75rem; padding: 0.5rem 1.25rem; border-radius: 2px;
+  font-weight: 700; line-height: 1.2; text-align: center;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  &:disabled { opacity: 0.45; }
+}
+@utility btn-gold {
+  background: var(--color-gold); color: var(--color-ink);
+  &:hover:not(:disabled) { background: #ffd84a; }
+  &:focus-visible { outline-color: #fff; }
+}
+@utility btn-line {
+  border: 1px solid #74787e; color: var(--color-fog);
+  &:hover:not(:disabled) { border-color: var(--color-fog); background: #ffffff0d; }
+}
+@utility field {
+  width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem; border-radius: 2px;
+  background: var(--color-ink); color: #fff; border: 1px solid #74787e;
+  &::placeholder { color: #8b8f95; }
+  &[aria-invalid="true"] { border-color: var(--color-alert); }
+}
+@utility panel { background: var(--color-steel); border-radius: 2px; }
+
+dialog { margin: auto; color: inherit; }
+dialog::backdrop { background: #000000b3; }

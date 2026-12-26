@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PlanCode {
+  MONTHLY
+  QUARTERLY
+  YEARLY
+}
+
+enum SubscriptionStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+enum ReferralStatus {
+  PENDING
+  ELIGIBLE
+  REWARDED
+}
+
+enum JoinRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Admin {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  sessions     AdminSession[]
+  rewards      RewardLog[]
+}
+
+/// Only the SHA-256 of the session token is stored.
+model AdminSession {
+  tokenHash String   @id
+  adminId   String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+}
+
+model Plan {
+  id            String         @id @default(cuid())
+  code          PlanCode       @unique
+  months        Int
+  /// Whole currency units (MAD).
+  price         Int
+  subscriptions Subscription[]
+  customers     Customer[]
+  joinRequests  JoinRequest[]
+}
+
+/// endDate is the single source of truth for the membership.
+/// Months remaining and Active / Expiring / Expired are derived from it, never stored.
+model Customer {
+  id            String         @id @default(cuid())
+  name          String
+  /// Normalised to E.164, so one person cannot be registered twice.
+  phone         String         @unique
+  notes         String?
+  planId        String
+  startDate     DateTime?      @db.Date
+  endDate       DateTime?      @db.Date
+  deactivatedAt DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  plan          Plan           @relation(fields: [planId], references: [id])
+  subscriptions Subscription[]
+  referredBy    Referral?      @relation("Referred")
+  referrals     Referral[]     @relation("Referrer")
+  rewards       RewardLog[]    @relation("RewardReferrer")
+  rewardCaused  RewardLog?     @relation("RewardNewCustomer")
+  joinRequest   JoinRequest?
+
+  @@index([endDate])
+  @@index([planId])
+}
+
+model Subscription {
+  id              String             @id @default(cuid())
+  customerId      String
+  planId          String
+  status          SubscriptionStatus @default(PENDING)
+  /// Price at the time of sale.
+  amount          Int
+  requestedStart  DateTime?          @db.Date
+  startDate       DateTime?          @db.Date
+  endDate         DateTime?          @db.Date
+  /// Customer dates before confirmation, so a mistaken confirmation can be undone.
+  previousStart   DateTime?          @db.Date
+  previousEnd     DateTime?          @db.Date
+  previousPlanId  String?
+  confirmedAt     DateTime?
+  cancelledAt     DateTime?
+  createdAt       DateTime           @default(now())
+  customer        Customer           @relation(fields: [customerId], references: [id])
+  plan            Plan               @relation(fields: [planId], references: [id])
+
+  @@index([customerId, createdAt])
+}
+
+model Referral {
+  id         String         @id @default(cuid())
+  referrerId String
+  /// Unique: a new customer can only ever be brought by one person.
+  referredId String         @unique
+  status     ReferralStatus @default(PENDING)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  referrer   Customer       @relation("Referrer", fields: [referrerId], references: [id])
+  referred   Customer       @relation("Referred", fields: [referredId], references: [id])
+  reward     RewardLog?
+
+  @@index([referrerId])
+  @@index([status])
+}
+
+/// Append-only (enforced by a trigger).
+model RewardLog {
+  id            String   @id @default(cuid())
+  referralId    String   @unique
+  referrerId    String
+  newCustomerId String   @unique
+  oldEndDate    DateTime @db.Date
+  /// The later of the old end date and the day the reward was given.
+  effectiveFrom DateTime @db.Date
+  newEndDate    DateTime @db.Date
+  adminId       String
+  createdAt     DateTime @default(now())
+  referral      Referral @relation(fields: [referralId], references: [id])
+  referrer      Customer @relation("RewardReferrer", fields: [referrerId], references: [id])
+  newCustomer   Customer @relation("RewardNewCustomer", fields: [newCustomerId], references: [id])
+  admin         Admin    @relation(fields: [adminId], references: [id])
+
+  @@index([referrerId])
+}
+
+model JoinRequest {
+  id         String            @id @default(cuid())
+  name       String
+  phone      String
+  planId     String
+  referredBy String?
+  status     JoinRequestStatus @default(PENDING)
+  createdAt  DateTime          @default(now())
+  handledAt  DateTime?
+  customerId String?           @unique
+  plan       Plan              @relation(fields: [planId], references: [id])
+  customer   Customer?         @relation(fields: [customerId], references: [id])
+
+  @@index([status, createdAt])
+}
+
+model ContactMessage {
+  id        String    @id @default(cuid())
+  name      String
+  phone     String
+  message   String
+  createdAt DateTime  @default(now())
+  readAt    DateTime?
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+}
