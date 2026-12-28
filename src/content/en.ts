@@ -27,7 +27,7 @@ const en: Dictionary = {
     ],
   },
   pricing: {
-    title: "Pricing", text: "Each plate on the bar is one month of membership.",
+    title: "Pricing", text: "Your subscription starts once the payment is received.",
     plans: { MONTHLY: "Monthly", QUARTERLY: "Quarterly", YEARLY: "Yearly" },
     period: { MONTHLY: "for 1 month", QUARTERLY: "for 3 months", YEARLY: "for 12 months" },
     best: "Best value", perMonth: "about {x} per month", save: "Saves {x} compared with 12 monthly payments",
@@ -41,7 +41,7 @@ const en: Dictionary = {
       ["You get 1 month", "We add 1 month to the end of your subscription."],
     ],
     conditionTitle: "The condition", condition: "Your friend must take a yearly subscription. Monthly and quarterly plans do not earn the free month.",
-    more: "Each friend counts once, but you can refer several.", yours: "Your subscription", extra: "+1 month",
+    more: "Each friend counts once, but you can refer several.", extra: "+1 month",
   },
   coaches: {
     title: "The coaches", text: "Not sure about a lift? Ask.", placeholder: "Name and photo to come",
@@ -53,8 +53,8 @@ const en: Dictionary = {
     classes: { strength: "Strength", hiit: "HIIT", mobility: "Mobility", cardio: "Cardio" }, none: "No classes",
   },
   gallery: {
-    title: "The gym", note: "The entrance is a real photo. The equipment is a 3D image until photos of the gym are added.",
-    items: { facade: "The gym entrance: stone wall and black door", rack: "Plates, a kettlebell and a dumbbell in front of a stone wall" },
+    title: "The gym", note: "Our entrance. Photos of the inside are coming.",
+    items: { facade: "The gym entrance: stone wall and black door" },
   },
   testimonials: { title: "Member reviews", badge: "Example, to be replaced", text: "The first review from a real member will appear here.", author: "First name, member since…" },
   faq: {

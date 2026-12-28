@@ -7,24 +7,6 @@ export const Motion = ({ children }: { children: ReactNode }) => (
   <LazyMotion features={domAnimation} strict><MotionConfig reducedMotion="user">{children}</MotionConfig></LazyMotion>
 );
 
-/** A loaded bar: one plate per month. The plates slide on when the bar comes into view. */
-export function Bar({ months, bonus = false, className = "" }: { months: number; bonus?: boolean; className?: string }) {
-  return (
-    <m.div aria-hidden="true" className={`flex h-20 items-center ${className}`} initial="off" whileInView="on" viewport={{ once: true, amount: 0.6 }} transition={{ staggerChildren: 0.045 }}>
-      <span className="h-4 w-6 rounded-s-xs bg-linear-to-b from-[#f1f2f3] via-[#9a9da2] to-[#5d6065]" />
-      <span className="h-9 w-2.5 rounded-xs bg-linear-to-b from-[#f1f2f3] via-[#9a9da2] to-[#5d6065]" />
-      {Array.from({ length: months + (bonus ? 1 : 0) }, (_, i) => {
-        const gold = bonus && i === months;
-        return (
-          <m.span key={i} variants={{ off: { x: gold ? 56 : 18 }, on: { x: 0 } }} transition={{ type: "spring", stiffness: 260, damping: 24 }}
-            className={`ms-0.5 h-full w-[clamp(0.7rem,3.4vw,1rem)] rounded-[3px] border-x border-black/50 bg-linear-to-b ${gold ? "from-[#ffe27a] via-gold to-[#c99a00]" : "from-[#5b5e63] via-[#1f2022] to-[#0d0e0f]"}`} />
-        );
-      })}
-      <span className="h-4 min-w-6 flex-1 rounded-e-xs bg-linear-to-b from-[#f1f2f3] via-[#9a9da2] to-[#5d6065]" />
-    </m.div>
-  );
-}
-
 const MAX = 6;
 
 /** Subtle 3D tilt that follows a mouse. Touch and reduced motion leave the card flat. */

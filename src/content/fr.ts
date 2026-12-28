@@ -25,7 +25,7 @@ const fr = {
     ],
   },
   pricing: {
-    title: "Tarifs", text: "Un disque sur la barre, c'est un mois d'abonnement.",
+    title: "Tarifs", text: "Ton abonnement commence une fois le paiement reçu.",
     plans: { MONTHLY: "Mensuel", QUARTERLY: "Trimestriel", YEARLY: "Annuel" },
     period: { MONTHLY: "pour 1 mois", QUARTERLY: "pour 3 mois", YEARLY: "pour 12 mois" },
     best: "Meilleure offre", perMonth: "environ {x} par mois", save: "{x} d'économie par rapport à 12 mois au tarif mensuel",
@@ -39,7 +39,7 @@ const fr = {
       ["Tu gagnes 1 mois", "Nous ajoutons 1 mois à la fin de ton abonnement."],
     ],
     conditionTitle: "La condition", condition: "Ton ami doit prendre un abonnement annuel. Les abonnements mensuel et trimestriel ne donnent pas droit au mois gratuit.",
-    more: "Chaque ami compte une seule fois, mais tu peux en parrainer plusieurs.", yours: "Ton abonnement", extra: "+1 mois",
+    more: "Chaque ami compte une seule fois, mais tu peux en parrainer plusieurs.", extra: "+1 mois",
   },
   coaches: {
     title: "Les coachs", text: "Une question sur un mouvement ? Demande.", placeholder: "Nom et photo à venir",
@@ -51,8 +51,8 @@ const fr = {
     classes: { strength: "Force", hiit: "HIIT", mobility: "Mobilité", cardio: "Cardio" }, none: "Pas de cours",
   },
   gallery: {
-    title: "La salle", note: "La façade est une vraie photo. Le matériel est une image 3D, en attendant les photos de la salle.",
-    items: { facade: "L'entrée de la salle : mur en pierre et porte noire", rack: "Disques, kettlebell et haltère devant un mur en pierre" },
+    title: "La salle", note: "Notre entrée. Les photos de l'intérieur arrivent.",
+    items: { facade: "L'entrée de la salle : mur en pierre et porte noire" },
   },
   testimonials: { title: "Avis des membres", badge: "Exemple, à remplacer", text: "Le premier avis d'un vrai membre s'affichera ici.", author: "Prénom, membre depuis…" },
   faq: {

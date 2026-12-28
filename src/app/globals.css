@@ -63,13 +63,20 @@
   background: var(--color-ink); color: #fff;
   &:hover:not(:disabled) { background: #000; }
 }
-/* Raised yellow letters, like the sign above the door: face, side, then shadow on the panel. */
-@utility sign-letters {
-  color: var(--color-gold);
-  text-shadow: 1px 1px 0 #c99a00, 2px 2px 0 #b98d00, 3px 3px 0 #a87f00, 4px 4px 0 #967100, 5px 5px 0 #846300, 9px 12px 14px #000c;
+/* The headline fills the width: --n is its length in letters, so every language gets its own size. */
+@utility poster {
+  font-size: min(25vw, calc((100vw - 2rem) / 3.3)); line-height: 0.96; letter-spacing: -0.015em;
+  @media (width >= 64rem) { font-size: min(calc((100vw - 4rem) / (var(--n) * 0.345)), 44svh); line-height: 0.82; white-space: nowrap; }
 }
-@utility stone {
-  background: #9a9d9f url("/images/stone.webp") center / max(1500px, 100%) auto;
+@utility program {
+  font-size: min(23vw, 17svh); line-height: 0.96; letter-spacing: -0.015em;
+  @media (width >= 48rem) { font-size: min(calc((100vw - 4rem) / (var(--n) * 0.41)), 38svh); line-height: 0.84; white-space: nowrap; }
+}
+/* Headings climb into place as they enter. Browsers without scroll timelines just show them. */
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  }
 }
 @utility panel { background: var(--color-steel); border-radius: 2px; }
 
@@ -78,3 +85,15 @@ dialog::backdrop { background: #000000b3; }
 
 /* Outside the layers so it also covers the font-head utility. Lalezar has a single, already heavy weight. */
 :lang(ar) .font-head { font-family: var(--f-ar-head), var(--f-head), sans-serif; font-synthesis: none; }
+@media (width >= 48rem) { :lang(ar) .program { font-size: min(calc((100vw - 4rem) / (var(--n) * 0.46)), 27svh); } }
+:lang(ar) :is(.poster, .program) { line-height: 1.12; letter-spacing: 0; }
+@media (width >= 64rem) { :lang(ar) .poster { font-size: min(calc((100vw - 4rem) / (var(--n) * 0.4)), 38svh); } }
+
+@keyframes rise { from { transform: translateY(0.55em); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes enter { from { transform: translateY(105%); } }
+@keyframes drop { from { transform: translateY(-6%) rotate(-5deg); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .drop { animation: drop 1s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) { #programs li { opacity: 1 !important; } #programs h3 { transform: none !important; } }

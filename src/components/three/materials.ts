@@ -25,13 +25,13 @@ export function knurled(repeatX: number, repeatY: number) {
   return new THREE.MeshStandardMaterial({ color: "#a9adb2", roughness: 0.36, metalness: 1, bumpMap: map, bumpScale: 3 });
 }
 
-/** Lettering for a round face, using the site's headline font. */
+/** Lettering for a round face, in the dumbbell's own font. */
 export function faceLabel(big: string, small: string) {
   const size = 512;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext("2d")!;
-  const family = getComputedStyle(document.documentElement).getPropertyValue("--f-head") || "sans-serif";
+  const family = getComputedStyle(document.documentElement).getPropertyValue("--f-plate") || "sans-serif";
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
