@@ -56,6 +56,17 @@ Afterwards, change `.env` back to the local database.
 
 Turn on daily backups at your database provider.
 
+## Admin app on a phone
+
+Once the site is online over HTTPS, open `https://your-domain/admin` on the phone:
+
+- **Android (Chrome):** menu > Add to Home screen > Install.
+- **iPhone (Safari):** Share > Add to Home Screen.
+
+The admin then opens from its own icon, without the browser bars. It needs a connection and keeps no member data on the
+phone. Sign-in lasts 12 hours, as in the browser. Only `/admin` installs as this app, not the public site.
+The app name and colours are in `src/app/admin.webmanifest/route.ts`, the icons in `public/icons/`.
+
 ## Referral rule
 
 `src/lib/membership.ts` is the only code that changes memberships or referrals. The same rules exist as constraints and
